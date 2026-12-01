@@ -31,11 +31,7 @@ struct ProviderPicker: NSViewRepresentable {
         case .parakeet: "nvidia"
         case .huggingFace: "huggingface"
         }
-      guard
-        let url = Bundle.vhraseResources.url(
-          forResource: name, withExtension: "svg", subdirectory: "ProviderIcons"
-        ), let image = NSImage(contentsOf: url)
-      else {
+      guard let image = Bundle.packagedSVG(name, in: "ProviderIcons") else {
         return
       }
       image.size = NSSize(width: 16, height: 16)
